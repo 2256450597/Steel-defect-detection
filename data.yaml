@@ -1,0 +1,19 @@
+# 数据集路径
+path: E:\PycharmProjects\ultralytics\my_train\datasets\NEU-DET\split # dataset root dir
+#训练集路径
+train: train/images
+#验证集路径
+val: valid/images
+#测试集路径
+test: test/images
+#分类数目
+nc: 6
+#类别
+names:
+  0: crazing
+  1: inclusion
+  2: patches
+  3: pitted_surface
+  4: rolled-in_scale
+  5: scratches
+

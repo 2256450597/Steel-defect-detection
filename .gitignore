@@ -1,0 +1,18 @@
+# 训练数据集（太大不上传）
+NEU-DET/
+NEU-DET.zip
+._NEU-DET.zip
+
+# Python
+__pycache__/
+*.pyc
+
+# Gradio
+.gradio/
+
+# macOS
+.DS_Store
+._*
+
+# 临时文件
+*.zip
