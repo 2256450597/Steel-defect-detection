@@ -65,9 +65,9 @@ Project deployment website: https://huggingface.co/spaces/llzzyy233/Defect_detec
 
 ## Requirements
 * Linux (Ubuntu)/Windows
-* Python >= 3.8
+* **Python >= 3.10**（推荐 3.10+）
 * Pytorch >= 1.13.1
-* NVIDIA GPU + CUDA CuDNN 
+* NVIDIA GPU + CUDA CuDNN (仅训练需要；Web推理 CPU 也可运行)
 
 
 ## Dataset
