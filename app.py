@@ -9,10 +9,14 @@ import tempfile
 from datetime import datetime
 from matplotlib.backends.backend_agg import FigureCanvasAgg as FigureCanvas
 
+# 自动检测设备（优先 CUDA，否则 CPU）
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
+print(f"使用设备: {DEVICE}")
+
 model = YOLO('detect-best.pt')
 
 def predict(img, conf, iou):
-    results = model.predict(img, conf=conf, iou=iou, device='cpu')
+    results = model.predict(img, conf=conf, iou=iou, device=DEVICE)
     cls = results[0].boxes.cls
 
     counts = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
@@ -50,7 +54,7 @@ def predict(img, conf, iou):
 base_conf, base_iou = 0.25, 0.45
 title = "基于改进YOLOv8算法的工业瑕疵辅助检测系统"
 
-with gr.Blocks(title=title, css="footer {display: none !important;}") as demo:
+with gr.Blocks(title=title) as demo:
     gr.Markdown(f"# {title}")
     gr.Markdown("上传图片即可检测缺陷，可通过滑块调整置信度阈值和 IoU 阈值")
 
@@ -84,4 +88,4 @@ with gr.Blocks(title=title, css="footer {display: none !important;}") as demo:
         [detect_output, chart_output, detect_download, chart_download]
     )
 
-demo.launch()
+demo.launch(css="footer {display: none !important;}")

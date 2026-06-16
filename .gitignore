@@ -1,7 +1,5 @@
-# 训练数据集（太大不上传）
+# 训练数据集（仅排除解压目录，zip 归档允许提交以便分发）
 NEU-DET/
-NEU-DET.zip
-._NEU-DET.zip
 
 # Python
 __pycache__/
@@ -13,6 +11,3 @@ __pycache__/
 # macOS
 .DS_Store
 ._*
-
-# 临时文件
-*.zip

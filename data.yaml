@@ -1,10 +1,10 @@
-# 数据集路径
-path: E:\PycharmProjects\ultralytics\my_train\datasets\NEU-DET\split # dataset root dir
-#训练集路径
+# 数据集根目录（相对路径，跨平台兼容）
+path: NEU-DET
+# 训练集路径
 train: train/images
-#验证集路径
-val: valid/images
-#测试集路径
+# 验证集路径
+val: val/images
+# 测试集路径
 test: test/images
 #分类数目
 nc: 6
